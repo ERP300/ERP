@@ -109,20 +109,20 @@ const run=async p=>{const {data,error}=await p;if(error){toast(fe(error.message)
 
 let profErr='',noProf=false,me=null,tab='dash',mode='login',ed=null,C={co:{},tax:[],tpl:{}},IC={},cart={},ME={date:today(),memo:'',lines:[{},{}]},ROWS=[];
 const ROLES={admin:'مدير',sales:'مبيعات',purchasing:'مشتريات',warehouse:'أمين مخزن',accountant:'محاسب',viewer:'عرض فقط'};
-const NAV=[['dash','الرئيسية'],['g','المبيعات'],['so','أوامر البيع'],['issue','إذون الصرف'],['sale','فواتير البيع'],['sale_return','مرتجع المبيعات'],['receipt','سندات القبض'],['customers','العملاء'],
- ['g','المشتريات'],['po','أوامر الشراء'],['rcvnote','إذون الاستلام'],['purchase','فواتير الشراء'],['purchase_return','مرتجع المشتريات'],['payment','سندات الصرف'],['suppliers','الموردون'],
+const NAV=[['dash','الرئيسية'],['g','المبيعات'],['so','أوامر البيع'],['issue','إذون الصرف'],['sale','فواتير البيع'],['sale_return','مرتجع المبيعات'],['customers','العملاء'],
+ ['g','المشتريات'],['po','أوامر الشراء'],['rcvnote','إذون الاستلام'],['purchase','فواتير الشراء'],['purchase_return','مرتجع المشتريات'],['suppliers','الموردون'],
  ['g','المخزون'],['products','الأصناف'],['stock','أرصدة المخزون'],
- ['g','المحاسبة'],['drafts','فواتير بانتظار التأكيد'],['accounts','شجرة الحسابات'],['journal','القيود اليومية'],['expenses','المصروفات'],['trial','ميزان المراجعة'],
+ ['g','الخزينة'],['treasury','الخزينة والبنوك'],['g','المحاسبة'],['drafts','مراجعة المحاسب'],['accounts','شجرة الحسابات'],['journal','القيود اليومية'],['trial','ميزان المراجعة'],
  ['g','التقارير'],['statement','كشف حساب'],['aging','أعمار الديون'],['income','قائمة الدخل'],['balance','الميزانية'],['vat','إقرار الضريبة'],['g','الإعدادات'],['settings','إعدادات الشركة'],['users','المستخدمون']];
 const ICO={dash:'M3 12 12 3l9 9M5 10v10h5v-6h4v6h5V10',sale:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6',sale_return:'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',purchase_return:'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',
  receipt:'M3 7h18v10H3zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4M6 10v4M18 10v4',customers:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-2a4 4 0 0 0-3-3.9M16 2.1a4 4 0 0 1 0 7.8',
  purchase:'M3 4h2l2.4 11h10.2L20 7H6M9 20h.01M17 20h.01',payment:'M3 7h18v10H3zM7 12h4',suppliers:'M3 6h11v10H3zM14 9h4l3 3v4h-7M7 19h.01M17 19h.01',products:'M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8',
- stock:'m12 3 9 5-9 5-9-5zM3 13l9 5 9-5',accounts:'M4 6h16M4 12h10M4 18h6',journal:'M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM8 8h7M8 12h7',expenses:'M3 7h15a3 3 0 0 1 3 3v8H3zM3 7l2-3h11v3M17 14h2',
+ stock:'m12 3 9 5-9 5-9-5zM3 13l9 5 9-5',accounts:'M4 6h16M4 12h10M4 18h6',journal:'M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM8 8h7M8 12h7',treasury:'M3 7h15a3 3 0 0 1 3 3v8H3zM3 7l2-3h11v3M17 14h2',expenses:'M3 7h15a3 3 0 0 1 3 3v8H3zM3 7l2-3h11v3M17 14h2',
  trial:'M12 3v18M5 7h14M5 7l-2 6a3 3 0 0 0 4 0zM19 7l-2 6a3 3 0 0 0 4 0z',settings:'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 4v4M8 10v4M16 16v4',users:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
  check:'M20 6 9 17l-5-5',so:'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',po:'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',issue:'M12 3v12M7 10l5 5 5-5M4 21h16',rcvnote:'M12 21V9M7 14l5-5 5 5M4 3h16',drafts:'M12 7v5l3 2M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0',statement:'M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6',aging:'M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6',income:'M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6',balance:'M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6',vat:'M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6'};
 const ic=(k,s=18)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICO[k]||ICO.dash}"/></svg>`;
 const ALL=NAV.filter(x=>x[0]!=='g').map(x=>x[0]),NOADM=ALL.filter(x=>x!=='users'&&x!=='settings');
-const PERM={admin:ALL,sales:['dash','so','issue','sale','sale_return','receipt','customers','products','stock','statement'],purchasing:['dash','po','rcvnote','purchase','purchase_return','payment','suppliers','products','stock','statement'],warehouse:['issue','rcvnote','so','po','stock'],accountant:NOADM,viewer:NOADM};
+const PERM={admin:ALL,sales:['dash','so','issue','sale','sale_return','treasury','customers','products','stock','statement'],purchasing:['dash','po','rcvnote','purchase','purchase_return','treasury','suppliers','products','stock','statement'],warehouse:['issue','rcvnote','so','po','stock'],accountant:NOADM,viewer:NOADM};
 const RO=()=>me.role==='viewer'||me.role==='warehouse';
 const TYPES={asset:'أصول',liability:'التزامات',equity:'حقوق ملكية',revenue:'إيرادات',expense:'مصروفات'};
 const IV={sale:{t:'فاتورة بيع',lab:'العميل',kind:'customer',sale:1,ttl:'فاتورة'},sale_return:{t:'مرتجع مبيعات',lab:'العميل',kind:'customer',sale:1,ttl:'مرتجع مبيعات'},
@@ -199,22 +199,51 @@ async function inv(k,fresh=true){
 }
 
 /* ---------- السندات والمصروفات ---------- */
+/* ---------- الخزينة والبنوك: سندات القبض والصرف والمصروفات ---------- */
+let TR={sub:'mov'};
+const tcan={receipt:['admin','sales','accountant'],payment:['admin','purchasing','accountant'],expense:['admin','accountant']};
+const nst=s=>s==='pending'?'<span class="bd" style="background:#fff4e0;color:#b45309">بانتظار المحاسب</span>':s==='confirmed'?'<span class="bd">مؤكد</span>':s==='cancelled'?'<span class="bd x">ملغي</span>':'<span class="bd" style="background:#e5f4fb;color:#0284c7">فاتورة مؤقتة</span>';
+async function cashAccts(){
+  const [accs,am]=await Promise.all([get(sb.from('accounts').select('id,code,name,parent_id,is_group,active,type').order('code')),get(sb.from('account_map').select('key,account_id'))]);
+  const cash=(am.find(x=>x.key==='cash')||{}).account_id,par=(accs.find(x=>x.id===cash)||{}).parent_id;
+  IC.accs=accs;IC.cashId=cash;IC.cashPar=par;IC.cash=par?accs.filter(a=>a.parent_id===par&&!a.is_group&&a.active):[];
+}
+const cashOpts=()=>(IC.cash||[]).map(a=>`<option value="${a.id}" ${a.id===IC.cashId?'selected':''}>${E(a.name)}</option>`).join('');
+const accName=()=>Object.fromEntries((IC.accs||[]).map(a=>[a.id,a.name]));
 async function vouch(k){
+  if(!IC.accs)await cashAccts();
   const rec=k==='receipt',pt=await get(sb.from('partners').select('id,name,code').eq('kind',rec?'customer':'supplier').eq('active',true).order('name'));
-  const list=await get(sb.from('vouchers').select('*,partners(name)').eq('kind',k).order('created_at',{ascending:false}).limit(100));
-  return (RO()?'':`<div class="box"><h2>${rec?'سند قبض جديد':'سند صرف جديد'}</h2><form class="row" data-k="vch">
+  const list=await get(sb.from('vouchers').select('*,partners(name)').eq('kind',k).order('created_at',{ascending:false}).limit(100)),an=accName();
+  return (tcan[k].includes(me.role)?`<div class="box"><h2>${rec?'سند قبض جديد':'سند صرف جديد'}</h2><form class="row" data-k="vch">
    <label>${rec?'العميل':'المورد'}<select name="p" required>${pt.map(x=>`<option value="${x.id}">${E(x.code)} - ${E(x.name)}</option>`).join('')}</select></label>
    <label>المبلغ<input name="amount" type="number" step="any" min="0.01" required></label><label>التاريخ<input name="date" type="date" value="${today()}"></label>
-   <label>طريقة الدفع<select name="method"><option value="cash">نقدي</option><option value="bank">بنك</option></select></label><label style="flex:2">ملاحظات<input name="notes"></label><button class="btn">حفظ وترحيل</button></form></div>`)
-   +`<div class="box"><h2>${rec?'سندات القبض':'سندات الصرف'}</h2>${tbl(['الرقم','التاريخ',rec?'العميل':'المورد','المبلغ','الطريقة','ملاحظات',''],list.map(r=>tr([r.number,D8(r.date),E(r.partners?.name),N(r.amount),r.method==='bank'?'بنك':'نقدي',E(r.notes),`<button class="lk" data-pvch="${r.id}">طباعة</button>`])),1)}</div>`;
+   <label>${rec?'يُودَع في':'يُصرف من'} (الخزينة / البنك)<select name="acct">${cashOpts()}</select></label><label style="flex:2">ملاحظات<input name="notes"></label><button class="btn">حفظ وترحيل</button></form>
+   <div class="hint">اختر الصندوق للنقدي، أو أحد البنوك للتحويل البنكي، والقيد يُسجَّل على الحساب المختار.</div></div>`:'')
+   +`<div class="box"><h2>${rec?'سندات القبض':'سندات الصرف'}</h2>${tbl(['الرقم','التاريخ',rec?'العميل':'المورد','المبلغ','الخزينة / البنك','ملاحظات',''],list.map(r=>tr([r.number,D8(r.date),E(r.partners?.name),N(r.amount),E(an[r.account_id]||(r.method==='bank'?'بنك':'الصندوق')),E(r.notes),`<button class="lk" data-pvch="${r.id}">طباعة</button>`])),1)}</div>`;
 }
 async function expenses(){
-  const [ac,list]=await Promise.all([get(sb.from('accounts').select('id,code,name').eq('type','expense').eq('is_group',false).eq('active',true).order('code')),
-   get(sb.from('expenses').select('*,accounts(name)').order('created_at',{ascending:false}).limit(100))]);
-  return (RO()?'':`<div class="box"><h2>مصروف جديد</h2><form class="row" data-k="exp"><label>الحساب<select name="a" required>${ac.map(x=>`<option value="${x.id}">${x.code} - ${E(x.name)}</option>`).join('')}</select></label>
+  if(!IC.accs)await cashAccts();
+  const ac=IC.accs.filter(a=>a.type==='expense'&&!a.is_group&&a.active),an=accName(),list=await get(sb.from('expenses').select('*').order('created_at',{ascending:false}).limit(100));
+  return (tcan.expense.includes(me.role)?`<div class="box"><h2>مصروف جديد</h2><form class="row" data-k="exp"><label>بند المصروف<select name="a" required>${ac.map(x=>`<option value="${x.id}">${x.code} - ${E(x.name)}</option>`).join('')}</select></label>
    <label>المبلغ<input name="amount" type="number" step="any" min="0.01" required></label><label>التاريخ<input name="date" type="date" value="${today()}"></label>
-   <label>طريقة الدفع<select name="method"><option value="cash">نقدي</option><option value="bank">بنك</option></select></label><label style="flex:2">البيان<input name="notes"></label><button class="btn">حفظ وترحيل</button></form></div>`)
-   +`<div class="box"><h2>المصروفات</h2>${tbl(['التاريخ','الحساب','المبلغ','الطريقة','البيان'],list.map(r=>tr([D8(r.date),E(r.accounts?.name),N(r.amount),r.method==='bank'?'بنك':'نقدي',E(r.notes)])),1)}</div>`;
+   <label>يُصرف من (الخزينة / البنك)<select name="acct">${cashOpts()}</select></label><label style="flex:2">البيان<input name="notes"></label><button class="btn">حفظ وترحيل</button></form></div>`:'')
+   +`<div class="box"><h2>المصروفات</h2>${tbl(['التاريخ','البند','المبلغ','الخزينة / البنك','البيان'],list.map(r=>tr([D8(r.date),E(an[r.account_id]),N(r.amount),E(an[r.cash_account_id]||(r.method==='bank'?'بنك':'الصندوق')),E(r.notes)])),1)}</div>`;
+}
+async function movements(){
+  const [vs,ex]=await Promise.all([get(sb.from('vouchers').select('*,partners(name)').order('created_at',{ascending:false}).limit(150)),get(sb.from('expenses').select('*').order('created_at',{ascending:false}).limit(150))]),an=accName();
+  const rows=[...vs.map(v=>({d:v.date,c:v.created_at||'',t:v.kind==='receipt'?'سند قبض':'سند صرف',no:v.number,who:v.partners?.name||'',acc:an[v.account_id]||(v.method==='bank'?'بنك':'الصندوق'),i:v.kind==='receipt'?+v.amount:0,o:v.kind==='payment'?+v.amount:0,note:v.notes,pv:v.id})),
+    ...ex.map(x=>({d:x.date,c:x.created_at||'',t:'مصروف',no:'',who:an[x.account_id]||'',acc:an[x.cash_account_id]||(x.method==='bank'?'بنك':'الصندوق'),i:0,o:+x.amount,note:x.notes}))].sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.c<b.c?1:-1));
+  const bf=['admin','accountant'].includes(me.role)?`<div class="box"><h2>إضافة بنك أو صندوق جديد</h2><form class="row" data-k="bank"><label style="flex:2">الاسم (مثال: بنك مصر)<input name="name" required></label><button class="btn">إضافة</button></form></div>`:'';
+  return bf+`<div class="box"><h2>حركة الخزينة والبنوك</h2>${tbl(['التاريخ','النوع','الرقم','الطرف / البند','الخزينة / البنك','وارد','منصرف','ملاحظات',''],rows.map(r=>tr([D8(r.d),r.t,r.no,E(r.who),E(r.acc),r.i?N(r.i):'',r.o?N(r.o):'',E(r.note),r.pv?`<button class="lk" data-pvch="${r.pv}">طباعة</button>`:''])),1)}</div>`;
+}
+async function treasury(){
+  await cashAccts();
+  const tb=await get(sb.from('trial_balance').select('id,debit,credit')),bm=Object.fromEntries(tb.map(x=>[x.id,+x.debit-+x.credit]));
+  const cards=IC.cash.map(a=>`<div class="kpi"><div class="ico ${a.id===IC.cashId?'c3':'c5'}">${ic(a.id===IC.cashId?'receipt':'treasury',22)}</div><div><small>${E(a.name)}</small><b>${N(bm[a.id]||0)}</b></div></div>`).join('');
+  const subs=[['mov','حركة الخزينة'],['receipt','سند قبض'],['payment','سند صرف'],['expense','مصروف']];
+  const body=TR.sub==='mov'?await movements():TR.sub==='expense'?await expenses():await vouch(TR.sub);
+  return `<div class="cards">${cards}<div class="kpi"><div class="ico c1">${ic('dash',22)}</div><div><small>إجمالي النقدية والبنوك</small><b>${N(IC.cash.reduce((t,a)=>t+(bm[a.id]||0),0))}</b></div></div></div>
+   <div class="tabs" style="max-width:540px;margin:0 0 16px">${subs.map(([k,l])=>`<button data-trs="${k}" class="${TR.sub===k?'on':''}">${l}</button>`).join('')}</div>${body}`;
 }
 
 /* ---------- القيود ---------- */
@@ -246,11 +275,11 @@ function chart(iv){
 }
 const V={
  async dash(){
-  const [iv,pb,tb,st,op]=await Promise.all([get(sb.from('invoices').select('kind,total,status,date')),get(sb.from('partner_balances').select('kind,balance')),get(sb.from('trial_balance').select('code,debit,credit')),get(sb.from('stock_levels').select('*')),get(sb.from('order_progress').select('id,status'))]);
+  const [iv,pb,tb,st,op,pnd]=await Promise.all([get(sb.from('invoices').select('kind,total,status,date')),get(sb.from('partner_balances').select('kind,balance')),get(sb.from('trial_balance').select('code,debit,credit,is_group')),get(sb.from('stock_levels').select('*')),get(sb.from('order_progress').select('id,status')),get(sb.from('notes').select('id').eq('status','pending'))]);
   const s=k=>iv.filter(x=>x.kind===k&&x.status==='posted').reduce((a,x)=>a+ +x.total,0),pos=k=>pb.filter(x=>x.kind===k&&x.balance>0).reduce((a,x)=>a+ +x.balance,0);
-  const cash=tb.filter(x=>['110101','110102'].includes(x.code)).reduce((a,x)=>a+ +x.debit- +x.credit,0),low=st.filter(x=>+x.qty<=+x.min_qty);
+  const cash=tb.filter(x=>x.code.startsWith('1101')&&!x.is_group).reduce((a,x)=>a+ +x.debit- +x.credit,0),low=st.filter(x=>+x.qty<=+x.min_qty);
   const K=(c,i,l,v,r)=>`<div class="kpi"><div class="ico ${c}">${ic(i,22)}</div><div><small>${l}</small><b>${r?v:N(v)}</b></div></div>`;
-  return `<div class="cards">${K('c1','sale','صافي المبيعات',s('sale')-s('sale_return'))}${K('c2','purchase','صافي المشتريات',s('purchase')-s('purchase_return'))}${K('c3','customers','مستحق على العملاء',pos('customer'))}${K('c4','suppliers','مستحق للموردين',pos('supplier'))}${K('c5','receipt','النقدية والبنك',cash)}${K('c6','stock','قيمة المخزون',sum(st,'value'))}${K('c2','drafts','فواتير بانتظار التأكيد',iv.filter(x=>x.status==='draft').length,1)}${K('c1','so','أوامر مفتوحة',op.filter(x=>x.status==='open').length,1)}</div>
+  return `<div class="cards">${K('c1','sale','صافي المبيعات',s('sale')-s('sale_return'))}${K('c2','purchase','صافي المشتريات',s('purchase')-s('purchase_return'))}${K('c3','customers','مستحق على العملاء',pos('customer'))}${K('c4','suppliers','مستحق للموردين',pos('supplier'))}${K('c5','receipt','النقدية والبنك',cash)}${K('c6','stock','قيمة المخزون',sum(st,'value'))}${K('c2','drafts','بانتظار مراجعة المحاسب',iv.filter(x=>x.status==='draft').length+pnd.length,1)}${K('c1','so','أوامر مفتوحة',op.filter(x=>x.status==='open').length,1)}</div>
   <div class="g2"><div class="box"><h2>المبيعات والمشتريات (آخر 6 أشهر)</h2>${chart(iv)}<div class="m" style="font-size:12.5px;margin-top:6px"><span style="color:#4f46e5">■</span> مبيعات &nbsp; <span style="color:#f59e0b">■</span> مشتريات</div></div>
   <div class="box"><h2>أصناف تحتاج إعادة طلب</h2>${tbl(['الكود','الصنف','المتاح'],low.map(x=>tr([x.code,E(x.name),`<span class="low">${Q(x.qty)}</span>`])))}</div></div>`;
  },
@@ -272,7 +301,7 @@ const V={
 };
 ['sale','sale_return','purchase','purchase_return'].forEach(k=>V[k]=()=>inv(k));
 ['receipt','payment'].forEach(k=>V[k]=()=>vouch(k));['products','customers','suppliers'].forEach(k=>V[k]=()=>master(k));
-Object.assign(V,{so:()=>orders('sale'),po:()=>orders('purchase'),issue:()=>notes('issue'),rcvnote:()=>notes('rcv'),drafts,statement,aging,income,balance,vat});
+Object.assign(V,{so:()=>orders('sale'),po:()=>orders('purchase'),issue:()=>notes('issue'),rcvnote:()=>notes('rcv'),drafts,statement,aging,income,balance,vat,treasury});
 
 /* ---------- أوامر البيع/الشراء وإذون الصرف/الاستلام والفواتير المؤقتة ---------- */
 const cw=t=>({so:['admin','sales'],issue:['admin','sales','warehouse'],po:['admin','purchasing'],rcvnote:['admin','purchasing','warehouse'],drafts:['admin','accountant']})[t].includes(me.role);
@@ -312,8 +341,8 @@ async function notes(k,fresh=true){
    <label>التاريخ<input type="date" data-nf="date" value="${nc.date}"></label><label style="flex:2">ملاحظات<input data-nf="notes" value="${E(nc.notes)}"></label></div>
    ${nc.party?(nc.lines.length?`<div class="m" style="margin:6px 0">اختر البنود من أي عدد من الأوامر المفتوحة لنفس ${c.lab} وحدد الكمية. <button class="lk" data-nall>تحديد الكل</button></div>`
     +tbl(['','الأمر','الكود','الصنف','المتبقي','الكمية في هذا الإذن'],nc.lines.map((l,i)=>tr([`<input type="checkbox" data-pick="${i}" ${l.on?'checked':''}>`,l.order,l.code,E(l.name),Q(l.rem),`<input type="number" step="any" min="0" max="${l.rem}" style="width:110px" data-take="${i}" value="${l.take}">`])))
-    +`<div class="hint">${k==='issue'?'عند الصرف يُنقص المخزون وتُنشأ فاتورة مؤقتة تنتظر تأكيد المحاسب بعد استلام العميل.':'عند الاستلام يزيد المخزون وتُنشأ فاتورة مؤقتة تنتظر مطابقة المحاسب لفاتورة المورد.'}</div><button class="btn" data-nsave>${k==='issue'?'تنفيذ الصرف':'تنفيذ الاستلام'}</button>`:'<p class="m">لا توجد أوامر مفتوحة لهذا الطرف.</p>'):''}</div>`;
-  return form+`<div class="box"><h2>${c.ttl}</h2>${tbl(['الرقم','التاريخ',c.lab,'البنود','الفاتورة','الحالة',''],list.map(r=>tr([r.number,D8(r.date),E(r.partners?.name),(r.note_lines||[]).map(l=>`${E(l.products?.name)}×${Q(l.qty)}`).join('، '),r.invoices?`${r.invoices.number} ${stb(r.invoices.status)}`:'—',r.status==='cancelled'?'<span class="bd x">ملغي</span>':'<span class="bd">منفّذ</span>',`<button class="lk" data-pnote="${r.id}">طباعة</button>`])),1)}</div>`;
+    +`<div class="hint">${k==='issue'?'عند الصرف يُنقص المخزون ويظهر الإذن للمحاسب ليؤكده ويُصدر فاتورة مؤقتة تحت المراجعة.':'عند الاستلام يزيد المخزون ويظهر الإذن للمحاسب ليؤكده ويُصدر فاتورة مؤقتة للمطابقة مع فاتورة المورد.'}</div><button class="btn" data-nsave>${k==='issue'?'تنفيذ الصرف':'تنفيذ الاستلام'}</button>`:'<p class="m">لا توجد أوامر مفتوحة لهذا الطرف.</p>'):''}</div>`;
+  return form+`<div class="box"><h2>${c.ttl}</h2>${tbl(['الرقم','التاريخ',c.lab,'البنود','الفاتورة','الحالة',''],list.map(r=>tr([r.number,D8(r.date),E(r.partners?.name),(r.note_lines||[]).map(l=>`${E(l.products?.name)}×${Q(l.qty)}`).join('، '),r.invoices?`${r.invoices.number} ${stb(r.invoices.status)}`:'—',nst(r.status),`<button class="lk" data-pnote="${r.id}">طباعة</button>${r.status==='pending'&&w&&['admin','accountant','warehouse'].includes(me.role)?`<button class="del" data-cnote="${r.id}">إلغاء</button>`:''}`])),1)}</div>`;
 }
 async function loadNC(k,party){
   const c=NK[k],nc=NC[k];nc.party=party;nc.lines=[];
@@ -325,19 +354,24 @@ async function loadNC(k,party){
   $('#app').innerHTML=await notes(k,false);
 }
 async function drafts(){
-  const dl=await get(sb.from('invoices').select('*,partners(name)').eq('status','draft').order('created_at',{ascending:false}));
-  const w=cw('drafts'),cur=dl.find(x=>x.id===RV);let panel='';
+  const [dl,pn]=await Promise.all([get(sb.from('invoices').select('*,partners(name)').eq('status','draft').order('created_at',{ascending:false})),
+    get(sb.from('notes').select('*,partners(name),note_lines(qty,products(name,code),order_lines(orders(number)))').eq('status','pending').order('created_at'))]);
+  if(!IC.accs)await cashAccts();
+  NL=pn;const w=cw('drafts'),cur=dl.find(x=>x.id===RV);let panel='';
   if(cur){
     const ls=await get(sb.from('invoice_lines').select('*,products(name,code)').eq('invoice_id',cur.id).order('created_at')),sale=cur.kind==='sale';
     panel=`<div class="box" style="border-color:#c7d2fe"><h2>مراجعة ${cur.number} — ${E(cur.partners?.name)} <button class="lk" data-rvclose>إغلاق</button></h2>
      <p class="m">${sale?'قارن الكميات بإذن استلام العميل. لو فيه نقص عدّل الكمية المستلمة، والفرق يرجع للمخزون تلقائياً ويُعاد فتح الأمر.':'قارن الفاتورة بفاتورة المورد وإذن الاستلام ثم أكّد.'}</p>
      ${tbl(['الصنف','الكمية في الإذن',sale?'الكمية المستلمة':'','السعر','الإجمالي','الضريبة'],ls.map(l=>tr([E(l.products?.name),Q(l.qty),sale?`<input type="number" step="any" min="0" max="${l.qty}" data-rcv="${l.id}" data-p="${l.price}" data-r="${l.tax_rate||0}" data-i="${l.incl_tax?1:0}" value="${l.qty}" style="width:110px">`:'',N(l.price),N(l.net),N(l.tax)])))}
      ${sale?'<div id="rvsum" class="hint" style="font-size:14px"></div>':`<div class="hint" style="font-size:14px">الإجمالي <b>${N(cur.subtotal)}</b> · بعد الضريبة <b>${N(cur.total)}</b></div>`}
-     <div class="row" style="margin-top:10px"><label>المدفوع الآن (اختياري)<input id="rvpaid" type="number" step="any" min="0" value="0"></label><label>طريقة الدفع<select id="rvm"><option value="cash">نقدي</option><option value="bank">بنك</option></select></label>
-     <label>تاريخ الترحيل<input id="rvd" type="date" value="${today()}"></label><button class="btn" data-confirm>تأكيد وترحيل الفاتورة</button></div>
+     <div class="row" style="margin-top:10px"><label>المدفوع الآن (اختياري)<input id="rvpaid" type="number" step="any" min="0" value="0"></label><label>${sale?'يُودَع في':'يُسدَّد من'} (الخزينة / البنك)<select id="rvc">${cashOpts()}</select></label>
+     <label>تاريخ الترحيل<input id="rvd" type="date" value="${today()}"></label><button class="btn" data-confirm>تأكيد نهائي وترحيل الفاتورة</button></div>
      <div class="hint">بعد التأكيد تُرقَّم الفاتورة وتُرحَّل قيودها تلقائياً وتظهر في حساب ${sale?'العميل':'المورد'}.</div></div>`;
   }
-  return panel+`<div class="box"><h2>فواتير بانتظار التأكيد (${dl.length})</h2>${tbl(['الرقم المؤقت','النوع','الطرف','التاريخ','الإجمالي',''],dl.map(r=>tr([r.number,r.kind==='sale'?'بيع':'شراء',E(r.partners?.name),D8(r.date),N(r.total),
+  const pend=`<div class="box"><h2>إذون المخزن بانتظار تأكيد المحاسب (${pn.length})</h2><p class="m">أمين المخزن يصرف أو يستلم بدون المحاسب. راجع الإذن، وعند التأكيد تتولد فاتورة مؤقتة تحت المراجعة.</p>
+   ${tbl(['الإذن','النوع','الطرف','التاريخ','البنود','بواسطة',''],pn.map(r=>tr([r.number,r.kind==='issue'?'صرف':'استلام',E(r.partners?.name),D8(r.date),(r.note_lines||[]).map(l=>`${E(l.products?.name)}×${Q(l.qty)}`).join('، '),E(r.by_name),
+   `<button class="lk" data-pnote="${r.id}">طباعة</button>${w?`<button class="btn sm" data-issue="${r.id}">تأكيد وإصدار فاتورة مؤقتة</button><button class="del" data-cnote="${r.id}">رفض / إلغاء</button>`:''}`])),1)}</div>`;
+  return pend+panel+`<div class="box"><h2>فواتير مؤقتة تحت المراجعة (${dl.length})</h2><p class="m">بانتظار استلام العميل أو المورد ومراجعته، ثم تأكيدها نهائياً.</p>${tbl(['الرقم المؤقت','النوع','الطرف','التاريخ','الإجمالي',''],dl.map(r=>tr([r.number,r.kind==='sale'?'بيع':'شراء',E(r.partners?.name),D8(r.date),N(r.total),
    `<button class="lk" data-pinv="${r.id}">طباعة</button>${w?`<button class="btn sm" data-review="${r.id}">مراجعة وتأكيد</button><button class="del" data-cinv="${r.id}">إلغاء</button>`:''}`])),1)}</div>`;
 }
 function updRv(){
@@ -533,9 +567,9 @@ async function printInv(id){
    <table class="tt"><tr><td class="l">${tt.qty||'إجمالي الكمية'}</td><td>${Q(sum(ls,'qty'))}</td></tr><tr><td class="l">${tt.sub||'الإجمالي'}</td><td>${N(i.subtotal)}</td></tr><tr><td class="l">${tt.tax||'ض القيمة المضافة'}${rt}</td><td>${N(i.tax)}</td></tr><tr><td class="l">${tt.grand||'الإجمالي بعد الضريبة'}</td><td>${N(i.total)}</td></tr>${i.paid<i.total?`<tr><td class="l">المدفوع / المتبقي</td><td>${N(i.paid)} / ${N(i.total-i.paid)}</td></tr>`:''}</table><div style="margin-top:8px;font-weight:700">${tafqeet(i.total)}</div>${foot()}`,t.accent,t.head_bg);
 }
 async function printVch(id){
-  const [v]=await get(sb.from('vouchers').select('*,partners(name,code)').eq('id',id));const t=C.tpl.voucher||{},r=v.kind==='receipt';
+  const [v]=await get(sb.from('vouchers').select('*,partners(name,code),accounts(name)').eq('id',id));const t=C.tpl.voucher||{},r=v.kind==='receipt';
   openPrint(`${head(r?t.title_receipt||'سند قبض':t.title_payment||'سند صرف')}<div class="meta"><div>رقم السند: ${v.number}<br>التاريخ: ${D8(v.date)}</div><div>${r?'استلمنا من':'صرفنا إلى'}: ${E(v.partners?.name)}</div></div>
-   <table class="tt"><tr><td class="l">المبلغ</td><td>${N(v.amount)}</td></tr><tr><td class="l">طريقة الدفع</td><td>${v.method==='bank'?'بنك':'نقدي'}</td></tr><tr><td class="l">البيان</td><td>${E(v.notes)}</td></tr><tr><td class="l">المبلغ بالحروف</td><td>${tafqeet(v.amount)}</td></tr></table>
+   <table class="tt"><tr><td class="l">المبلغ</td><td>${N(v.amount)}</td></tr><tr><td class="l">الخزينة / البنك</td><td>${E(v.accounts?.name||(v.method==='bank'?'بنك':'نقدي'))}</td></tr><tr><td class="l">البيان</td><td>${E(v.notes)}</td></tr><tr><td class="l">المبلغ بالحروف</td><td>${tafqeet(v.amount)}</td></tr></table>
    <div class="sig"><div>أعدّه: ${E(v.by_name)}</div><div>المستلم</div><div>المدير</div></div>${foot()}`,t.accent);
 }
 function printEnt(id){
@@ -590,6 +624,9 @@ document.addEventListener('click',async e=>{
   if(has('logout')){await sb.auth.signOut();me=null;noProf=false;draw();return}
   if(g('tab')){tab=g('tab');ed=null;$('#side').classList.remove('open');$('#ov').classList.remove('on');draw();return}
   if(g('edit')){ed=g('edit');render();return}
+  if(g('trs')){TR.sub=g('trs');render();return}
+  if(g('issue')){if(await run(sb.rpc('issue_invoice',{p_note:g('issue')}))){toast('تم تأكيد الإذن وإصدار فاتورة مؤقتة تحت المراجعة ✓');render()}return}
+  if(g('cnote')){if(confirm('إلغاء الإذن؟ سيرجع المخزون وتُعاد كمية الأمر.')&&await run(sb.rpc('cancel_note',{p_id:g('cnote')}))){toast('تم إلغاء الإذن');render()}return}
   if(has('xl')){exportXl(e.target.closest('.box').querySelector('table'));return}
   if(has('pbox')){printBox(e.target.closest('[data-pbox]'));return}
   if(g('tpl')){dlTpl(g('tpl'));return}
@@ -606,11 +643,11 @@ document.addEventListener('click',async e=>{
   if(has('nsave')){const k=nkOf(tab),c=NK[k],nc=NC[k],ls=nc.lines.filter(l=>l.on&&+l.take>0);
     if(!ls.length)return toast('اختر بنداً واحداً على الأقل',1);if(ls.some(l=>+l.take>l.rem))return toast('الكمية أكبر من المتبقي في الأمر',1);
     const r=await run(sb.rpc('post_note',{p_kind:c.nk,p_partner:nc.party,p_lines:ls.map(l=>({order_line_id:l.id,qty:+l.take})),p_date:nc.date,p_notes:nc.notes||null}));
-    if(r){toast(k==='issue'?'تم الصرف وإنشاء فاتورة مؤقتة بانتظار التأكيد ✓':'تم الاستلام وإنشاء فاتورة مؤقتة بانتظار المطابقة ✓');NC[k]=newNc();render()}return}
+    if(r){toast(k==='issue'?'تم الصرف — الإذن بانتظار تأكيد المحاسب ✓':'تم الاستلام — الإذن بانتظار تأكيد المحاسب ✓');NC[k]=newNc();render()}return}
   if(g('review')){RV=g('review');render();return}
   if(has('rvclose')){RV=null;render();return}
   if(has('confirm')){const sale=!!document.querySelector('[data-rcv]'),rc=sale?[...document.querySelectorAll('[data-rcv]')].map(x=>({line_id:x.dataset.rcv,qty:+x.value})):null;
-    const r=await run(sb.rpc('confirm_invoice',{p_id:RV,p_received:rc,p_paid:+$('#rvpaid').value||0,p_method:$('#rvm').value,p_date:$('#rvd').value||today()}));
+    const r=await run(sb.rpc('confirm_invoice',{p_id:RV,p_received:rc,p_paid:+$('#rvpaid').value||0,p_method:'cash',p_cash:$('#rvc')?.value||null,p_date:$('#rvd').value||today()}));
     if(r){toast('تم تأكيد الفاتورة وترحيل القيد ✓');RV=null;render()}return}
   if(has('cancel')){ed=null;render();return}
   if(g('tog')){const r=ROWS.find(x=>x.id===g('tog'));if(await run(sb.from(M[tab].tbl).update({active:!r.active}).eq('id',r.id)))render();return}
@@ -674,8 +711,9 @@ document.addEventListener('submit',async e=>{
     cart[tab].items.push({id:p.id,name:p.name,q,pr,incl,...c});$('#app').innerHTML=await inv(tab,false);return}
   if(k==='oline'){const kk=f.dataset.ok,PR=IC['o'+kk][1],p=PR.find(x=>`${x.code} | ${x.name}`===v.prod)||PR.find(x=>x.code===v.prod.trim());
     if(!p)return toast('الصنف غير موجود',1);oc[kk].items.push({id:p.id,name:p.name,q:+v.q,pr:v.pr===''?'':+v.pr,def:kk==='sale'?p.sale_price:p.purchase_price});$('#app').innerHTML=await orders(kk,false);return}
-  if(k==='vch'){const r=await run(sb.rpc('post_voucher',{p_kind:tab,p_partner:v.p,p_amount:+v.amount,p_method:v.method,p_date:v.date,p_notes:v.notes||null}));if(r){toast('تم الحفظ والترحيل ✓');render()}return}
-  if(k==='exp'){if(await run(sb.rpc('post_expense',{p_account:v.a,p_amount:+v.amount,p_method:v.method,p_date:v.date,p_notes:v.notes||null}))){toast('تم الحفظ والترحيل ✓');render()}return}
+  if(k==='bank'){if(!IC.cashPar)return toast('تعذّر تحديد مجموعة الخزينة',1);if(await run(sb.from('accounts').insert({name:v.name.trim(),parent_id:IC.cashPar,is_group:false}))){toast('تمت الإضافة ✓');render()}return}
+  if(k==='vch'){const r=await run(sb.rpc('post_voucher',{p_kind:TR.sub,p_partner:v.p,p_amount:+v.amount,p_method:'cash',p_date:v.date,p_notes:v.notes||null,p_cash:v.acct||null}));if(r){toast('تم الحفظ والترحيل ✓');render()}return}
+  if(k==='exp'){if(await run(sb.rpc('post_expense',{p_account:v.a,p_amount:+v.amount,p_method:'cash',p_date:v.date,p_notes:v.notes||null,p_cash:v.acct||null}))){toast('تم الحفظ والترحيل ✓');render()}return}
   if(k==='co'){const o={name:v.name,phone:v.phone,address:v.address,tax_no:v.tax_no,cr_no:v.cr_no,footer:v.footer,locked_until:v.locked_until||null};if(await run(sb.from('company').update(o).eq('id',1))){await loadC();toast('تم الحفظ');draw()}return}
   if(k==='tax'){if(await run(sb.from('tax_rates').insert({name:v.name,rate:+v.rate}))){await loadC();render()}return}
 });
