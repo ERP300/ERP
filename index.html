@@ -585,7 +585,7 @@ const AE={'Invalid login credentials':'البريد الإلكتروني أو ك
 const authErr=m=>{const e=$('#aerr');if(e){e.textContent=AE[m]||m;e.hidden=false}else toast(AE[m]||m,1)};
 function authPage(inner){
   const f=['فواتير بيع وشراء بضريبة تلقائية','مخزون بمتوسط التكلفة وتنبيهات إعادة الطلب','قيود محاسبية تلقائية وشجرة حسابات كاملة','مديونيات العملاء والموردين وسندات القبض والصرف'];
-  return `<div class="login"><div class="lbrand"><div class="lb-top"><div class="mark">${ic('dash',20)}</div>نظام ERP</div><div><h1>أدِر مبيعاتك ومشترياتك ومحاسبتك من مكان واحد</h1><ul>${f.map(t=>`<li>${ic('check',16)}<span>${t}</span></li>`).join('')}</ul></div><small>© ${new Date().getFullYear()} نظام ERP</small></div><div class="lform"><div class="lcard">${inner}</div></div></div>`;
+  return `<div class="login"><div class="lbrand"><div class="lb-top"><div class="mark">${ic('dash',20)}</div>System RR ERP </div><div><h1>أدِر مبيعاتك ومشترياتك ومحاسبتك من مكان واحد</h1><ul>${f.map(t=>`<li>${ic('check',16)}<span>${t}</span></li>`).join('')}</ul></div><small>© ${new Date().getFullYear()} نظام ERP</small></div><div class="lform"><div class="lcard">${inner}</div></div></div>`;
 }
 const msgPage=(t,b)=>authPage(`<div class="mark sm">${ic('users',22)}</div><h2>${t[0]}</h2><p class="m" style="line-height:1.9">${t[1]}</p>${b?'<button class="btn s" data-logout style="margin-top:14px">تسجيل خروج</button>':''}`);
 function draw(){
