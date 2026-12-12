@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نظام ERP</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4f46e5"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ERP"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>RR — نظام إدارة الأعمال</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1f2e"><link rel="icon" type="image/svg+xml" href="rr.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RR"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6fb;--c:#fff;--t:#172033;--m:#6b778c;--p:#4f46e5;--p2:#eef0ff;--b:#e4e8f0;--r:#dc2626;--g:#059669;--sh:0 1px 2px rgba(16,24,40,.05),0 2px 6px rgba(16,24,40,.06)}
+:root{--bg:#f3f5f4;--c:#fff;--t:#14222d;--m:#66767f;--p:#0f5c6e;--p2:#e2f0f2;--b:#dde3e2;--gold:#c9973f;--ink:#0b1f2e;--r:#dc2626;--g:#059669;--sh:0 1px 2px rgba(16,24,40,.05),0 2px 6px rgba(16,24,40,.06)}
 [hidden]{display:none!important}
 *{box-sizing:border-box}
 body{margin:0;font-family:Cairo,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--t);font-size:14.5px;line-height:1.6}
 button{font-family:inherit}
 .app{display:flex;min-height:100vh}
-aside{width:256px;background:linear-gradient(180deg,#0f172a,#111c36);color:#b6c2d9;display:flex;flex-direction:column;flex-shrink:0;height:100vh;position:sticky;top:0;z-index:30}
-.sb{display:flex;align-items:center;gap:10px;padding:18px 18px 12px;color:#fff;font-size:17px;font-weight:700}
+aside{width:256px;background:linear-gradient(180deg,#0b1f2e,#0a1926);color:#b3c3cc;display:flex;flex-direction:column;flex-shrink:0;height:100vh;position:sticky;top:0;z-index:30}
+.sb{padding:18px 16px 8px}.rrb{display:flex;align-items:center;gap:11px;color:#fff}.rrb svg{width:42px;height:42px;flex-shrink:0;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}.rrb b{display:block;font-size:22px;font-weight:800;letter-spacing:.16em;line-height:1.1}.rrb small{display:block;color:#8fa4b0;font-size:11.5px;font-weight:500;letter-spacing:0;margin-top:2px}
+.co{display:flex;align-items:center;gap:9px;margin-top:14px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#e6eef2;font-size:13px;font-weight:600}.co img{max-height:30px;max-width:120px;background:#fff;border-radius:6px;padding:3px 6px;display:block}.co span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lg{background:#fff;border-radius:10px;padding:6px 10px}.lg img{max-height:38px;max-width:170px;display:block}
-.mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:grid;place-items:center;color:#fff;flex-shrink:0}.mark.sm{width:46px;height:46px;margin-bottom:14px}
+.mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#12394b,#0f5c6e);display:grid;place-items:center;color:#fff;flex-shrink:0}.mark.sm{width:46px;height:46px;margin-bottom:14px}
 #nav{flex:1;overflow-y:auto;padding:4px 10px}
-#nav h3{margin:16px 10px 6px;font-size:11px;letter-spacing:.5px;color:#6b7a96;font-weight:600}
+#nav h3{margin:18px 10px 6px;font-size:11.5px;color:#6f8794;font-weight:600}
 #nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:start;background:none;border:0;color:inherit;padding:9px 12px;border-radius:9px;cursor:pointer;font-size:14px;margin-bottom:2px;transition:.15s}
-#nav button:hover{background:rgba(255,255,255,.07);color:#fff}#nav button.on{background:rgba(99,102,241,.24);color:#fff;box-shadow:inset -3px 0 0 #818cf8}
+#nav button:hover{background:rgba(255,255,255,.07);color:#fff}#nav button.on{background:rgba(201,151,63,.15);color:#fff;box-shadow:inset -3px 0 0 var(--gold)}
 .su{display:flex;align-items:center;gap:10px;padding:14px 16px;border-top:1px solid rgba(255,255,255,.08);color:#fff}.su small{display:block;color:#8a97b2;font-size:12px}
-.av{width:36px;height:36px;border-radius:50%;background:#6366f1;display:grid;place-items:center;font-weight:700}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#d8aa55,#b9822b);color:#1a1205;display:grid;place-items:center;font-weight:700}
 .main{flex:1;min-width:0}
 .top{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--b);padding:12px 24px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
 .top h1{margin:0;font-size:19px;font-weight:700}.sp{flex:1}
@@ -32,7 +33,7 @@ aside{width:256px;background:linear-gradient(180deg,#0f172a,#111c36);color:#b6c2
 .kpi{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px;box-shadow:var(--sh)}
 .kpi small{color:var(--m);display:block;font-size:12.5px}.kpi b{font-size:21px;font-weight:700}
 .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
-.c1{background:#eef0ff;color:#4f46e5}.c2{background:#fff4e0;color:#d97706}.c3{background:#e6f7f0;color:#059669}.c4{background:#fdeceb;color:#dc2626}.c5{background:#e5f4fb;color:#0284c7}.c6{background:#f3ebff;color:#7c3aed}
+.c1{background:#e2f0f2;color:#0f5c6e}.c2{background:#fff4e0;color:#d97706}.c3{background:#e6f7f0;color:#059669}.c4{background:#fdeceb;color:#dc2626}.c5{background:#e5f4fb;color:#0284c7}.c6{background:#f8efdc;color:#a8741f}
 .g2{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
 .card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px 14px}.card small{color:var(--m);display:block}.card b{font-size:19px}
 .box{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:var(--sh)}
@@ -44,9 +45,9 @@ input,select,textarea{font:inherit;padding:9px 12px;border:1px solid #d5dbe7;bor
 input,select,textarea{font-weight:500}
 input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}
 input:not([type=checkbox]):not([type=radio]),select{height:42px}
-input:focus,select:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+input:focus,select:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 3px rgba(15,92,110,.18)}
 button:focus-visible{outline:2px solid var(--p);outline-offset:2px}
-.btn{background:var(--p);color:#fff;border:0;padding:10px 20px;border-radius:10px;cursor:pointer;font-weight:600;transition:.15s;font-size:14px}.btn:hover{background:#4338ca}
+.btn{background:var(--p);color:#fff;border:0;padding:10px 20px;border-radius:10px;cursor:pointer;font-weight:600;transition:.15s;font-size:14px}.btn:hover{background:#0b4756}
 .btn:disabled{opacity:.45;cursor:not-allowed}.btn.s{background:#eceff5;color:var(--t)}.btn.s:hover{background:#e0e5ee}.btn.sm{padding:6px 14px}.btn.full{width:100%;padding:12px}
 .lk,.del{background:none;border:0;cursor:pointer;padding:3px 8px;border-radius:6px;font-weight:600;font-size:13px}.lk{color:var(--p)}.lk:hover{background:var(--p2)}.del{color:var(--r)}.del:hover{background:#fdeceb}
 .sc{overflow-x:auto;border:1px solid var(--b);border-radius:12px}table{width:100%;border-collapse:collapse}
@@ -58,17 +59,17 @@ tr:hover>td{background:#fafbff}tr:last-child>td{border-bottom:0}
 input[data-filter]{max-width:280px;margin-bottom:12px}
 .logo{max-height:80px;max-width:220px;border:1px solid var(--b);padding:6px;border-radius:10px;background:#fff}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:12px 18px;border-radius:12px;z-index:99;max-width:85vw;box-shadow:0 8px 24px rgba(0,0,0,.2);font-weight:600}.toast.err{background:var(--r)}
-.ld{display:grid;place-items:center;padding:70px}.ld span{width:34px;height:34px;border:3px solid #dfe3f5;border-top-color:var(--p);border-radius:50%;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ld{display:grid;place-items:center;padding:70px}.ld span{width:34px;height:34px;border:3px solid #dbe5e7;border-top-color:var(--p);border-radius:50%;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ov{display:none}
 .eh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.hint{color:var(--m);font-size:12.5px;margin:4px 0 8px}
 .pb{height:8px;background:#e8ebf3;border-radius:6px;min-width:70px}.pb i{display:block;height:100%;background:var(--g);border-radius:6px}
 .tb{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.tb input{max-width:280px;margin:0}
 .login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
-.lbrand{background:radial-gradient(circle at 20% 10%,#6366f1 0,transparent 45%),linear-gradient(135deg,#1e1b4b,#312e81 55%,#4c1d95);color:#fff;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between}
-.lb-top{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700}
-.lbrand h1{font-size:30px;line-height:1.5;margin:0 0 26px;font-weight:700}.lbrand ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
-.lbrand li{display:flex;gap:10px;align-items:center;color:#dfe3ff}.lbrand li svg{background:rgba(255,255,255,.15);border-radius:50%;padding:4px;width:24px;height:24px;flex-shrink:0}
-.lbrand small{color:#a5acd8}
+.lbrand{position:relative;overflow:hidden;background:radial-gradient(circle at 15% 0,#14465a 0,transparent 55%),linear-gradient(160deg,#0d2a3b,#07151f);color:#fff;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between}.lbrand>*{position:relative;z-index:1}.lbrand::after{content:'';position:absolute;inset-inline-start:-60px;bottom:-90px;width:420px;height:420px;background:url(rr.svg) no-repeat center/contain;opacity:.07;z-index:0}.lbrand::before{content:'';position:absolute;inset-inline:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);z-index:2}
+.lb-top{display:flex;align-items:center;gap:14px}.lb-top svg{width:58px;height:58px}.lb-top b{display:block;font-size:34px;font-weight:800;letter-spacing:.18em;line-height:1}.lb-top small{display:block;color:#9db3be;font-size:13px;margin-top:6px}
+.lbrand h1{font-size:30px;line-height:1.55;margin:0 0 26px;font-weight:700;max-width:460px}.lbrand ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.lbrand li{display:flex;gap:10px;align-items:center;color:#d6e3e9}.lbrand li svg{background:rgba(201,151,63,.22);color:#e8c27a;border-radius:50%;padding:4px;width:24px;height:24px;flex-shrink:0}
+.lbrand small{color:#9db3be}
 .lform{display:flex;align-items:center;justify-content:center;padding:32px;background:#fff}
 .lcard{width:100%;max-width:400px}.lcard h2{font-size:25px;margin:0 0 4px}
 .tabs{display:flex;background:#eef1f6;border-radius:12px;padding:4px;margin:20px 0}.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--m)}.tabs button.on{background:#fff;color:var(--p);box-shadow:var(--sh)}
@@ -76,7 +77,11 @@ input[data-filter]{max-width:280px;margin-bottom:12px}
 .pw{position:relative}.pw input{padding-inline-end:44px}.eye{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--m);cursor:pointer;padding:6px;display:grid}
 .err{background:#fdeceb;color:var(--r);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600}
 .note{color:var(--m);font-size:12.5px;margin:16px 0 4px}
-@media(max-width:900px){.login{grid-template-columns:1fr}.lbrand{display:none}}
+.lmob{display:none;align-items:center;gap:10px;margin-bottom:22px}.lmob svg{width:44px;height:44px}.lmob b{font-size:24px;font-weight:800;letter-spacing:.16em;color:var(--ink)}
+.cr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--m)}.cr b{color:var(--t);font-weight:700}.cr a{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none;font-weight:700;direction:ltr;padding:3px 10px 3px 6px;border-radius:20px;background:#e9f8ef;color:#0f7a3d;border:1px solid #c6ecd5}.cr a:hover{background:#d8f3e3}.cr svg{width:20px;height:20px;flex-shrink:0}
+.lbrand .cr{color:#9db3be}.lbrand .cr b{color:#fff}.lform{flex-direction:column;gap:22px}.lform .cr{justify-content:center}
+.ft{border-top:1px solid var(--b);margin-top:8px;padding:14px 24px 22px;display:flex;justify-content:center;background:transparent}
+@media(max-width:900px){.login{grid-template-columns:1fr}.lbrand{display:none}.lmob{display:flex}}
 @media(max-width:860px){aside{position:fixed;right:0;top:0;transform:translateX(105%);transition:.22s}aside.open{transform:none;box-shadow:-10px 0 30px rgba(0,0,0,.3)}#menu{display:grid}.ov.on{display:block;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:25}.g2{grid-template-columns:1fr}#app{padding:16px 14px 40px}.top{padding:10px 14px}.cards{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:12px;gap:10px}.kpi b{font-size:17px}.ico{width:38px;height:38px}}
 </style>
 </head>
@@ -84,7 +89,7 @@ input[data-filter]{max-width:280px;margin-bottom:12px}
 <div class="app" id="shell" hidden>
   <div class="ov" id="ov"></div>
   <aside id="side"><div class="sb" id="brand"></div><div id="nav"></div><button class="btn s sm" id="inst" hidden style="margin:8px 12px">📲 تثبيت التطبيق على الموبايل</button><div class="su"><div class="av" id="av"></div><div><b id="who"></b><small id="rl"></small></div></div></aside>
-  <div class="main"><header class="top"><button id="menu" aria-label="القائمة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><h1 id="ttl"></h1><span class="sp"></span><button class="btn s sm" id="out">تسجيل خروج</button></header><main id="app"></main></div>
+  <div class="main"><header class="top"><button id="menu" aria-label="القائمة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><h1 id="ttl"></h1><span class="sp"></span><button class="btn s sm" id="out">تسجيل خروج</button></header><main id="app"></main><footer class="ft" id="ft"></footer></div>
 </div>
 <div id="auth"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -139,9 +144,9 @@ const run=async p=>{const {data,error}=await p;if(error){toast(fe(error.message)
 let profErr='',noProf=false,me=null,tab='dash',mode='login',ed=null,C={co:{},tax:[],tpl:{}},IC={},cart={},ME={date:today(),memo:'',lines:[{},{}],did:null},ROWS=[];
 const ROLES={admin:'مدير',sales:'مبيعات',purchasing:'مشتريات',warehouse:'أمين مخزن',accountant:'محاسب',viewer:'عرض فقط'};
 const DOM='erp-app.com',UN=/^[a-z0-9._-]{3,30}$/,uemail=u=>String(u).trim().toLowerCase()+'@'+DOM,ADMONLY=['users','perms','settings','audit','autoje'];let PM=null,PERMS=null;
-const NAV=[['dash','الرئيسية'],['alerts','التنبيهات'],['g','المبيعات'],['so','أوامر البيع'],['issue','إذون الصرف'],['sale','فواتير البيع'],['sale_return','مرتجع المبيعات'],['customers','العملاء'],['branches','فروع العملاء'],['pricelists','قوائم الأسعار'],
- ['g','المشتريات'],['po','أوامر الشراء'],['rcvnote','إذون الاستلام'],['purchase','فواتير الشراء'],['purchase_return','مرتجع المشتريات'],['suppliers','الموردون'],
- ['g','المخزون'],['products','الأصناف'],['stock','أرصدة المخزون'],['stocktake','جرد وتسويات المخزون'],['barcode','طباعة باركود'],['warehouses','المخازن'],['transfers','تحويلات المخازن'],['lowstock','نواقص المخزون'],
+const NAV=[['dash','الرئيسية'],['alerts','التنبيهات'],['g','المبيعات'],['so','أوامر البيع'],['sale','فواتير البيع'],['customers','العملاء'],['branches','فروع العملاء'],['pricelists','قوائم الأسعار'],
+ ['g','المشتريات'],['po','أوامر الشراء'],['purchase','فواتير الشراء'],['suppliers','الموردون'],
+ ['g','المخزن — الإذون والمرتجعات'],['issue','إذون الصرف'],['rcvnote','إذون الاستلام'],['sale_return','مرتجع المبيعات'],['purchase_return','مرتجع المشتريات'],['g','المخزون'],['products','الأصناف'],['stock','أرصدة المخزون'],['stocktake','جرد وتسويات المخزون'],['barcode','طباعة باركود'],['warehouses','المخازن'],['transfers','تحويلات المخازن'],['lowstock','نواقص المخزون'],
  ['g','التصنيع'],['boms','قوائم المواد (BOM)'],['production','أوامر التصنيع'],['g','نقطة البيع'],['pos','شاشة الكاشير'],['offers','العروض'],['g','الخزينة'],['treasury','الخزينة والبنوك'],['cheques','أوراق القبض والدفع'],['bankrec','تسوية البنك'],['g','المحاسبة'],['drafts','مراجعة المحاسب'],['assets','الأصول الثابتة والإهلاك'],['budgets','مراكز التكلفة والموازنات'],['accounts','شجرة الحسابات'],['journal','القيود اليومية'],['opening','الأرصدة الافتتاحية'],['trial','ميزان المراجعة'],
  ['g','التقارير'],['statement','كشف حساب'],['aging','أعمار الديون'],['trialp','ميزان مراجعة بفترة'],['income','قائمة الدخل'],['cashflow','التدفقات النقدية'],['salesan','المبيعات والأرباح'],['itemcard','كارت الصنف'],['stockmoves','حركة المخزون'],['stockvalue','قيمة المخزون بتاريخ'],['balance','الميزانية'],['vat','إقرار الضريبة'],['g','الإعدادات'],['settings','إعدادات الشركة'],['autoje','القيود التلقائية'],['importdocs','استيراد مستندات'],['users','المستخدمون'],['audit','سجل المراجعة'],['perms','الصلاحيات']];
 const ICO={autoje:'M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',alerts:'M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0',cheques:'M2 6h20v12H2zM6 10h6M6 14h3M16 14h2',bankrec:'M4 20V9l8-5 8 5v11M9 20v-7h6v7M3 20h18',assets:'M3 21h18M6 21V10l6-6 6 6v11M10 21v-5h4v5',budgets:'M4 20V10M10 20V4M16 20v-7M22 20H2',warehouses:'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6',transfers:'M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3',lowstock:'M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0',boms:'M4 6h16M4 12h16M4 18h10M18 16v4M16 18h4',production:'M2 20h20M4 20V10l6 4V10l6 4V6h4v14',pos:'M4 4h16v6H4zM6 14h12v6H6zM8 7h.01',offers:'M20 12 12 20l-8-8V4h8zM8 8h.01',audit:'M9 12l2 2 4-4M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',itemcard:'M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6',stockvalue:'m12 3 9 5-9 5-9-5zM3 13l9 5 9-5',stockmoves:'M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3',salesan:'M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6',trialp:'M12 3v18M5 7h14M5 7l-2 6a3 3 0 0 0 4 0zM19 7l-2 6a3 3 0 0 0 4 0z',cashflow:'M3 7h18v10H3zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4',barcode:'M4 5v14M7 5v14M11 5v14M14 5v14M18 5v14M20 5v14',dash:'M3 12 12 3l9 9M5 10v10h5v-6h4v6h5V10',sale:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6',sale_return:'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',purchase_return:'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',
@@ -378,7 +383,7 @@ function chart(iv){
   const ks=Object.keys(m).sort().slice(-6);if(!ks.length)return '<p class="m">لا توجد بيانات بعد. سجّل أول فاتورة وسيظهر الرسم هنا.</p>';
   const mx=Math.max(1,...ks.flatMap(k=>[m[k].s,m[k].p])),W=520,H=190,bw=22,step=(W-40)/ks.length;
   return `<svg viewBox="0 0 ${W} ${H+28}" style="width:100%;max-height:260px"><line x1="20" x2="${W}" y1="${H}" y2="${H}" stroke="#e4e8f0"/>${ks.map((k,i)=>{const x=30+i*step,a=Math.max(0,m[k].s)/mx*H,b=Math.max(0,m[k].p)/mx*H;
-   return `<rect x="${x}" y="${H-a}" width="${bw}" height="${a}" rx="5" fill="#4f46e5"/><rect x="${x+bw+4}" y="${H-b}" width="${bw}" height="${b}" rx="5" fill="#f59e0b"/><text x="${x+bw}" y="${H+18}" text-anchor="middle" font-size="11" fill="#6b778c">${k}</text>`}).join('')}</svg>`;
+   return `<rect x="${x}" y="${H-a}" width="${bw}" height="${a}" rx="5" fill="#0f5c6e"/><rect x="${x+bw+4}" y="${H-b}" width="${bw}" height="${b}" rx="5" fill="#f59e0b"/><text x="${x+bw}" y="${H+18}" text-anchor="middle" font-size="11" fill="#6b778c">${k}</text>`}).join('')}</svg>`;
 }
 const V={
  async dash(){
@@ -387,7 +392,7 @@ const V={
   const cash=tb.filter(x=>x.code.startsWith('1101')&&!x.is_group).reduce((a,x)=>a+ +x.debit- +x.credit,0),low=st.filter(x=>+x.qty<=+x.min_qty);
   const K=(c,i,l,v,r)=>`<div class="kpi"><div class="ico ${c}">${ic(i,22)}</div><div><small>${l}</small><b>${r?v:N(v)}</b></div></div>`;
   return `<div class="cards">${K('c1','sale','صافي المبيعات',s('sale')-s('sale_return'))}${K('c2','purchase','صافي المشتريات',s('purchase')-s('purchase_return'))}${K('c3','customers','مستحق على العملاء',pos('customer'))}${K('c4','suppliers','مستحق للموردين',pos('supplier'))}${K('c5','receipt','النقدية والبنك',cash)}${K('c6','stock','قيمة المخزون',sum(st,'value'))}${K('c2','drafts','بانتظار مراجعة المحاسب',iv.filter(x=>x.status==='draft').length+pnd.length,1)}${K('c1','so','أوامر مفتوحة',op.filter(x=>x.status==='open').length,1)}</div>
-  <div class="g2"><div class="box"><h2>المبيعات والمشتريات (آخر 6 أشهر)</h2>${chart(iv)}<div class="m" style="font-size:12.5px;margin-top:6px"><span style="color:#4f46e5">■</span> مبيعات &nbsp; <span style="color:#f59e0b">■</span> مشتريات</div></div>
+  <div class="g2"><div class="box"><h2>المبيعات والمشتريات (آخر 6 أشهر)</h2>${chart(iv)}<div class="m" style="font-size:12.5px;margin-top:6px"><span style="color:#0f5c6e">■</span> مبيعات &nbsp; <span style="color:#f59e0b">■</span> مشتريات</div></div>
   <div class="box"><h2>أصناف تحتاج إعادة طلب</h2>${tbl(['الكود','الصنف','المتاح'],low.map(x=>tr([x.code,E(x.name),`<span class="low">${Q(x.qty)}</span>`])))}</div></div>`;
  },
  async stock(){const r=await get(sb.from('stock_levels').select('*').order('code'));
@@ -1228,18 +1233,24 @@ async function autoDep(){if(DEPDONE||!me||!['admin','accountant'].includes(me.ro
 async function render(){const a=$('#app');await autoDep();$('#ttl').textContent=(NAV.find(x=>x[0]===tab)||[])[1]||'';a.innerHTML='<div class="ld"><span></span></div>';a.innerHTML=licBanner()+await V[tab]();if(tab==='journal')updMe();if(tab==='drafts')updRv();if(tab==='stocktake')updSc()}
 const AE={'Invalid login credentials':'اسم المستخدم أو كلمة المرور غير صحيحة','Email not confirmed':'الحساب غير مؤكد. على المدير إيقاف خيار Confirm email من Supabase (Authentication ← Providers ← Email)','User already registered':'اسم المستخدم مسجّل بالفعل، اختر اسماً آخر أو سجّل الدخول','Failed to fetch':'تعذر الاتصال بالخادم. تأكد من عنوان المشروع (Project URL) ومن اتصالك بالإنترنت','Invalid API key':'مفتاح الربط (anon key) غير صحيح','Password should be at least 6 characters.':'كلمة المرور يجب ألا تقل عن 6 أحرف'};
 const authErr=m=>{const e=$('#aerr');if(e){e.textContent=AE[m]||m;e.hidden=false}else toast(AE[m]||m,1)};
+
+/* ===== هوية النظام RR (منفصلة عن لوجو الشركة) ===== */
+let RRN=0;
+const rrLogo=()=>{const i='rr'+(++RRN);return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="${i}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12394B"/><stop offset="1" stop-color="#081826"/></linearGradient><linearGradient id="${i}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4B85F"/><stop offset="1" stop-color="#B9822B"/></linearGradient></defs><rect width="120" height="120" rx="30" fill="url(#${i}a)"/><rect x="1.5" y="1.5" width="117" height="117" rx="28.5" fill="none" stroke="#C9973F" stroke-opacity=".35" stroke-width="1.5"/><g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><g stroke="#F3F6F5"><g transform="translate(120,0) scale(-1,1)"><path d="M60 30H79a15.5 15.5 0 0 1 0 31H60M73 61L90 94"/></g></g><g stroke="url(#${i}b)"><path d="M60 30H79a15.5 15.5 0 0 1 0 31H60M73 61L90 94"/></g><path d="M60 30V94" stroke="#F3F6F5"/></g></svg>`};
+const WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M8.7 7.3c-.3.3-.8 1.1-.4 2.2.5 1.3 1.6 2.7 3 3.6 1.2.8 2.3 1 3 .8.7-.2 1.1-.8 1.2-1.3 0-.2-.1-.4-.3-.5l-1.3-.6c-.2-.1-.4 0-.5.1l-.5.6c-.1.1-.3.1-.4.1-.9-.4-1.7-1.1-2.2-2-.1-.2-.1-.3 0-.4l.4-.5c.1-.1.1-.3.1-.4l-.6-1.4c-.1-.2-.3-.3-.5-.3h-.5c-.2 0-.4.1-.5.2z"/></svg>';
+const credit=()=>`<div class="cr"><span>إعداد <b>أ/ أحمد أشرف</b></span><a href="https://wa.me/201100995112" target="_blank" rel="noopener" aria-label="واتساب 01100995112">${WA}<bdi dir="ltr">01100995112</bdi></a></div>`;
 function authPage(inner){
   const f=['فواتير بيع وشراء بضريبة تلقائية','مخزون بمتوسط التكلفة وتنبيهات إعادة الطلب','قيود محاسبية تلقائية وشجرة حسابات كاملة','مديونيات العملاء والموردين وسندات القبض والصرف'];
-  return `<div class="login"><div class="lbrand"><div class="lb-top"><div class="mark">${ic('dash',20)}</div>نظام ERP</div><div><h1>أدِر مبيعاتك ومشترياتك ومحاسبتك من مكان واحد</h1><ul>${f.map(t=>`<li>${ic('check',16)}<span>${t}</span></li>`).join('')}</ul></div><small>© ${new Date().getFullYear()} نظام ERP</small></div><div class="lform"><div class="lcard">${inner}</div></div></div>`;
+  return `<div class="login"><div class="lbrand"><div class="lb-top">${rrLogo()}<div><b>RR</b><small>نظام إدارة الأعمال</small></div></div><div><h1>أدِر مبيعاتك ومشترياتك ومحاسبتك من مكان واحد</h1><ul>${f.map(t=>`<li>${ic('check',16)}<span>${t}</span></li>`).join('')}</ul></div><div>${credit()}<small style="display:block;margin-top:8px">© ${new Date().getFullYear()} RR</small></div></div><div class="lform"><div class="lcard"><div class="lmob">${rrLogo()}<b>RR</b></div>${inner}</div>${credit()}</div></div>`;
 }
 const msgPage=(t,b)=>authPage(`<div class="mark sm">${ic('users',22)}</div><h2>${t[0]}</h2><p class="m" style="line-height:1.9">${t[1]}</p>${b?'<button class="btn s" data-logout style="margin-top:14px">تسجيل خروج</button>':''}`);
 function draw(){
   const ok=me&&me.active;$('#shell').hidden=!ok;$('#auth').hidden=!!ok;
-  if(window.__TENANT_NEEDED){$('#shell').hidden=true;$('#auth').hidden=false;$('#auth').innerHTML=authPage(`<div class="mark sm">${ic('dash',22)}</div><h2>كود الشركة</h2><p class="m">أدخل كود شركتك (موجود في رابط الدخول اللي وصلك).</p><form class="fm" data-k="tcode"><label>كود الشركة<input name="code" required dir="ltr" autocomplete="off"></label><button class="btn full">متابعة</button></form>`);return}
+  if(window.__TENANT_NEEDED){$('#shell').hidden=true;$('#auth').hidden=false;$('#auth').innerHTML=authPage(`<div class="lmob" style="display:flex">${rrLogo()}<b>RR</b></div><h2>كود الشركة</h2><p class="m">أدخل كود شركتك (موجود في رابط الدخول اللي وصلك).</p><form class="fm" data-k="tcode"><label>كود الشركة<input name="code" required dir="ltr" autocomplete="off"></label><button class="btn full">متابعة</button></form>`);return}
   if(window.__TENANT_ERR){$('#shell').hidden=true;$('#auth').hidden=false;$('#auth').innerHTML=msgPage(['تعذّر الدخول',window.__TENANT_ERR],1);return}
   if(CFG.URL.includes('YOUR-PROJECT')){$('#auth').innerHTML=authPage(`<div class="mark sm">${ic('settings',22)}</div><h2>ربط قاعدة البيانات</h2><p class="m">أدخل بيانات مشروعك من Supabase (مرة واحدة على هذا الجهاز).</p><form class="fm" style="margin-top:20px" data-k="conn"><label>Project URL<input name="url" dir="ltr" placeholder="https://xxxx.supabase.co" required></label><label>anon public key<input name="key" dir="ltr" placeholder="eyJ..." required></label><button class="btn full">حفظ ومتابعة</button></form>`);return}
   if(noProf){$('#auth').innerHTML=profErr?msgPage(['تعذّر تحميل ملف المستخدم',fe(profErr)+'<br><small dir="ltr" style="color:#999">'+E(profErr)+'</small>'],1):msgPage(['لا يوجد ملف مستخدم','تم تسجيل دخولك، لكن لا يوجد ملف مستخدم لهذا الحساب. تأكد أنك نفّذت ملف schema_v2.sql في نفس مشروع Supabase المربوط بالموقع (الموقع مربوط حالياً بـ '+E(CFG.URL.replace('https://',''))+')، ثم سجّل خروج وحاول من جديد.'],1);return}
-  if(!me){const s=mode==='signup';$('#auth').innerHTML=authPage(`<div class="mark sm">${ic('dash',22)}</div><h2>${s?'إنشاء حساب جديد':'مرحباً بعودتك'}</h2><p class="m">${s?'سجّل بياناتك وسيقوم المدير بتفعيل حسابك':'سجّل دخولك للمتابعة'}</p>
+  if(!me){const s=mode==='signup';$('#auth').innerHTML=authPage(`<h2>${s?'إنشاء حساب جديد':'مرحباً بعودتك'}</h2><p class="m">${s?'سجّل بياناتك وسيقوم المدير بتفعيل حسابك':'سجّل دخولك للمتابعة'}</p>
    <div class="tabs"><button data-mode="login" class="${s?'':'on'}">تسجيل الدخول</button><button data-mode="signup" class="${s?'on':''}">حساب جديد</button></div>
    <form class="fm" data-k="${s?'signup':'login'}">${s?'<label>الاسم الكامل<input name="name" required autocomplete="name"></label>':''}<label>اسم المستخدم<input name="username" required dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" ${s?'pattern="[A-Za-z0-9._\\-]{3,30}" title="3-30 حرف إنجليزي أو أرقام أو . _ -"':''}></label>
    <label>كلمة المرور<div class="pw"><input id="pw" name="pass" type="password" minlength="6" required dir="ltr" autocomplete="${s?'new-password':'current-password'}"><button type="button" class="eye" data-eye="pw" aria-label="إظهار كلمة المرور">${ic('eye',18)}</button></div></label>
@@ -1249,7 +1260,7 @@ function draw(){
   const P=permsOf(me.role).filter(ftOk);
   if(!P.length){$('#shell').hidden=true;$('#auth').hidden=false;$('#auth').innerHTML=msgPage(['لا توجد صلاحيات','لم يحدد المدير أي شاشات لدورك بعد. تواصل معه.'],1);return}
   if(!P.includes(tab))tab=P[0];
-  $('#brand').innerHTML=C.co.logo?`<div class="lg"><img src="${C.co.logo}" alt=""></div>`:`<div class="mark">${ic('dash',20)}</div><span>${E(C.co.name||'ERP')}</span>`;
+  $('#brand').innerHTML=`<div class="rrb">${rrLogo()}<div><b>RR</b><small>نظام إدارة الأعمال</small></div></div>${C.co.logo||C.co.name?`<div class="co">${C.co.logo?`<img src="${C.co.logo}" alt="">`:''}${C.co.logo?'':`<span>${E(C.co.name)}</span>`}</div>`:''}`;$('#ft').innerHTML=credit();document.title='RR — '+(C.co.name||'نظام إدارة الأعمال');
   $('#who').textContent=me.name;$('#rl').textContent=ROLES[me.role];$('#av').textContent=(me.name||'؟').trim().charAt(0).toUpperCase();
   $('#nav').innerHTML=NAV.filter(x=>x[0]==='g'||P.includes(x[0])).map(x=>x[0]==='g'?`<h3>${x[1]}</h3>`:`<button data-tab="${x[0]}" class="${x[0]===tab?'on':''}">${ic(x[0])}<span>${x[1]}</span></button>`).join('').replace(/<h3>[^<]*<\/h3>(?=<h3>|$)/g,'');
   watch();render();

@@ -1,6 +1,6 @@
 {
-  "name": "نظام ERP",
-  "short_name": "ERP",
+  "name": "RR — نظام إدارة الأعمال",
+  "short_name": "RR",
   "description": "نظام إدارة المبيعات والمشتريات والمخزون والحسابات",
   "lang": "ar",
   "dir": "rtl",
@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f4f6fb",
-  "theme_color": "#4f46e5",
+  "background_color": "#f3f5f4",
+  "theme_color": "#0b1f2e",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
