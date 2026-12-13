@@ -58,7 +58,7 @@ tr:hover>td{background:#fafbff}tr:last-child>td{border-bottom:0}
 .bd{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600;background:#e6f7f0;color:#059669}.bd.x{background:#fdeceb;color:var(--r)}
 input[data-filter]{max-width:280px;margin-bottom:12px}
 .logo{max-height:80px;max-width:220px;border:1px solid var(--b);padding:6px;border-radius:10px;background:#fff}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:12px 18px;border-radius:12px;z-index:99;max-width:85vw;box-shadow:0 8px 24px rgba(0,0,0,.2);font-weight:600}.toast.err{background:var(--r)}
+.toast{text-align:center;min-width:180px;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:12px 18px;border-radius:12px;z-index:99;max-width:85vw;box-shadow:0 8px 24px rgba(0,0,0,.2);font-weight:600}.toast.err{background:var(--r)}
 .ld{display:grid;place-items:center;padding:70px}.ld span{width:34px;height:34px;border:3px solid #dbe5e7;border-top-color:var(--p);border-radius:50%;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ov{display:none}
 .eh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.hint{color:var(--m);font-size:12.5px;margin:4px 0 8px}
@@ -139,12 +139,13 @@ const D8=d=>d?new Date(d).toLocaleDateString('en-GB'):'';
 const today=()=>new Date().toISOString().slice(0,10);
 const addD=(d,n)=>{const x=new Date((d||today())+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+(+n||0));return x.toISOString().slice(0,10)};
 const sum=(a,k)=>a.reduce((t,x)=>t+(+x[k]||0),0);
-const toast=(m,e)=>{const t=document.createElement('div');t.className='toast'+(e?' err':'');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),e?9000:3800)};
+const toast=(m,e)=>{const t=document.createElement('div');t.className='toast'+(e?' err':'');m=(m==null||String(m).trim()==='')?(e?'حصل خطأ غير متوقع — حدّث الصفحة وجرّب تاني':'تم'):String(m);t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),e?9000:3800)};
 CFG.URL=String(CFG.URL).trim().replace(/\/rest\/v1\/?$/,'').replace(/\/+$/,'');CFG.KEY=String(CFG.KEY).trim();
 const sb=supabase.createClient(CFG.URL,CFG.KEY);
 const fe=m=>/permission denied/i.test(m)?'لا توجد صلاحية على الجداول. نفّذ ملف fix_grants.sql في Supabase (SQL Editor) ثم حدّث الصفحة.':/could not find the function|schema cache|does not exist/i.test(m)?m+' — تأكد من تنفيذ ملفات schema_v6.sql ثم schema_v7.sql ثم schema_v8.sql في Supabase.':m;
-const get=async p=>{const {data,error}=await p;if(error){toast(fe(error.message),1);return[]}return Array.isArray(data)?data:[]};
-const run=async p=>{const {data,error}=await p;if(error){toast(fe(error.message),1);return null}return data??true};
+const em=x=>x?.message||x?.details||x?.hint||x?.code||(typeof x==='string'?x:'')||'خطأ غير معروف في الاتصال بقاعدة البيانات';
+const get=async p=>{const {data,error}=await p;if(error){console.error(error);toast(fe(em(error)),1);return[]}return Array.isArray(data)?data:[]};
+const run=async p=>{const {data,error}=await p;if(error){console.error(error);toast(fe(em(error)),1);return null}return data??true};
 
 let CRM=null,CRE=null,TK={emp:'',st:'open'},TKN=null,TKT=false,profErr='',noProf=false,me=null,tab='dash',mode='login',ed=null,C={co:{},tax:[],tpl:{}},IC={},cart={},ME={date:today(),memo:'',lines:[{},{}],did:null},ROWS=[];
 const ROLES={admin:'مدير',sales:'مبيعات',purchasing:'مشتريات',warehouse:'أمين مخزن',accountant:'محاسب',viewer:'عرض فقط'};
