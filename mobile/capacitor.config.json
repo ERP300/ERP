@@ -1,0 +1,26 @@
+{
+  "appId": "com.erp300.rr",
+  "appName": "RR",
+  "webDir": "www",
+  "backgroundColor": "#0b1f2e",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#0b1f2e",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0b1f2e"
+    },
+    "LocalNotifications": {
+      "iconColor": "#c9973f"
+    }
+  }
+}
